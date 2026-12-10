@@ -233,7 +233,7 @@ Table 8의 Dice_Image 값과 Dice_Instance 값은 모든 팀에서 똑같이 적
 | 논문 | 관계 |
 | --- | --- |
 | [STS Challenge (Wang et al., 2024)](../2024/2024_Wang_STSChallenge.md) | 선행 연구. 같은 주최 측의 이전 준지도 치아 분할 챌린지. 이 보고서에 해당 회차 내용이 대량으로 섞여 있다 |
-| [ToothFairy2 데이터셋 (Bolelli et al., CVPR 2025)](./2025_Bolelli_ToothFairy2.md) | 비교 대상. Table 2에서 비교한 공개 CBCT 데이터셋(42클래스, IAC와 턱뼈 포함, CC BY-SA) |
+| [ToothFairy2 데이터셋 (Bolelli et al., CVPR 2025)](./2025_Bolelli_ToothFairy2.md) | 비교 대상. Table 2에서 비교한 공개 CBCT 데이터셋(42클래스, IAC와 턱뼈 포함, CC BY-NC-SA) |
 | [ToothFairy2 Challenge (Bolelli et al., MedIA 2026)](../2026/2026_Bolelli_ToothFairy2Challenge.md) | 비교 대상. 완전 지도 다구조 분할 챌린지. 상위권이 모두 nnU-Net이라는 결론이 이 챌린지와 비슷하다 |
 | [ToothFairy Challenge (Bolelli et al., IEEE TMI 2024)](../2024/2024_Bolelli_ToothFairy.md) | 비교 대상. 참고문헌 [13]. IAC 분할 챌린지 |
 | [Tooth & Alveolar Bone Segmentation (Cui et al., Nat. Commun. 2022)](../2022/2022_Cui_ToothAlveolarBone.md) | 선행 연구. 완전 지도 CBCT 치아·치조골 분할 |

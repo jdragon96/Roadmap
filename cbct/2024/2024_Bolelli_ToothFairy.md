@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: MICCAI 2023 ToothFairy 챌린지의 설계와 결과를 정리한 논문이다. 공개 학습 데이터(CBCT 443개 중 153개 voxel 라벨)와 다른 기관·다른 장비의 비공개 테스트 50개로 하치조관(IAC) 분할을 처음 공통 벤치마크했다. 1위(nnU-Net + 신뢰도 기반 self-training)는 Dice 0.796, HD95 4.49 mm를 기록했다.
 
+> ⚠ **데이터 라이선스 정정 (2026-12-10)**: 공식 다운로드 페이지([ditto.ing.unimore.it](https://ditto.ing.unimore.it/toothfairy2/))는 ToothFairy·ToothFairy2 데이터를 **CC BY-NC-SA 4.0(비상업)**으로 표기합니다. 논문과 챌린지 페이지의 CC BY-SA 표기와 다르므로, 이 리뷰의 라이선스 표기는 다운로드 페이지 기준으로 고쳤습니다. 상업적으로 쓰려면 별도 계약이 필요한지 법무 검토가 필요합니다.
+
 | 항목 | 내용 |
 | --- | --- |
 | 저자 · 소속 | Federico Bolelli, Luca Lumetti, Shankeeth Vinayahalingam 외 총 36명 · UNIMORE(조직), Radboud University Medical Center(공동 조직, 테스트 데이터), 참가 팀(SJTU, ShanghaiTech, AGH/HES-SO, DKFZ, Osstem Implant, Sano 등) |
@@ -9,7 +11,7 @@
 | 링크 | [Paper (IEEE Xplore, CC BY 4.0)](https://ieeexplore.ieee.org/document/10816445) · [PDF (HES-SO 저장소)](https://publications.hevs.ch/index.php/attachments/single/1895) · arXiv: 없음(검색으로 찾지 못함) · [Code (GitHub, MIT)](https://github.com/AImageLab-zip/ToothFairy) · [Challenge](https://toothfairy.grand-challenge.org/) · [Data (ditto)](https://ditto.ing.unimore.it/toothfairy) · [Docker 이미지](https://hub.docker.com/u/toothfairychallenge) |
 | 태스크 | IAC binary 3D segmentation 챌린지(벤치마크 설계 + 참가 방법 비교) |
 | 대상 구조 | 하치조관(IAC, 내부에 IAN·동맥·정맥 포함) |
-| 데이터 | ToothFairy 데이터셋. **학습(공개)**: 443개, NewTom/NTVGiMK4, 0.3 mm, Affidea Center(Modena). sparse 2D 라벨 443개 전체, 그중 dense 3D 라벨 153개. CC BY-SA, 등록 후 다운로드. **테스트(비공개)**: 50개 전부 dense 라벨, Radboudumc, i-CAT 3D Imaging System, Extended Field(FOV 지름 16 cm × 높이 22 cm), 0.4 mm |
+| 데이터 | ToothFairy 데이터셋. **학습(공개)**: 443개, NewTom/NTVGiMK4, 0.3 mm, Affidea Center(Modena). sparse 2D 라벨 443개 전체, 그중 dense 3D 라벨 153개. CC BY-NC-SA 4.0(공식 다운로드 페이지 기준, 비상업), 등록 후 다운로드. **테스트(비공개)**: 50개 전부 dense 라벨, Radboudumc, i-CAT 3D Imaging System, Extended Field(FOV 지름 16 cm × 높이 22 cm), 0.4 mm |
 | 핵심 지표 | 1위 Dice 0.796±0.093 · HD95 4.49±6.08 mm (Table III). 참고: 주석자 간 일치도 Dice 0.81(공개 테스트 15개) |
 | 읽은 날 · 읽은 사람 | 2026-12-10 · Claude |
 
@@ -34,7 +36,7 @@
 ```mermaid
 flowchart LR
     A["학습 데이터 443개<br/>NewTom VGi, 0.3 mm<br/>Modena"] --> B["IACAT 2.0 라벨링<br/>전문가 5명, 1인 라벨 + 타 전문가 검수<br/>sparse 443 / dense 153"]
-    B --> C["공개 배포<br/>ditto, CC BY-SA"]
+    B --> C["공개 배포<br/>ditto, CC BY-NC-SA"]
     C --> D["참가 팀 학습<br/>외부 데이터 허용, 사용 팀 없음"]
     D --> E["Docker 제출<br/>인터넷 차단"]
     T["테스트 50개<br/>i-CAT, 0.4 mm<br/>Radboudumc, 비공개"] --> F
@@ -192,14 +194,14 @@ Table III 발췌(평균 ± SD, 비공개 테스트 50개):
 
 | 👍 강점 | 👎 한계 |
 | --- | --- |
-| **IAC 분할의 첫 공통 벤치마크**다. 학습 데이터가 공개(CC BY-SA)되고, 테스트는 post-challenge phase로 계속 제출할 수 있다 | 학습 데이터가 단일 기관, 단일 장비다. 저자들도 "다기관 공개 데이터가 이상적"이라고 인정한다 |
+| **IAC 분할의 첫 공통 벤치마크**다. 학습 데이터가 공개(CC BY-NC-SA, 비상업)되고, 테스트는 post-challenge phase로 계속 제출할 수 있다 | 학습 데이터가 단일 기관, 단일 장비다. 저자들도 "다기관 공개 데이터가 이상적"이라고 인정한다 |
 | 테스트가 **다른 국가, 다른 기관, 다른 장비**라 도메인 일반화를 실제로 측정한다 | 테스트 50개 중 IAN 손상 위험 케이스는 6개뿐이라, 임상 핵심 시나리오에 대한 통계적 힘이 약하다 |
 | 상위 방법 코드와 docker, 가중치를 공개(MIT)해 재현할 수 있다 | 각 볼륨을 1명이 라벨링하고 1명이 검수했다. 주석자 간 Dice가 0.81이라 0.8 근처 이상의 차이는 라벨 노이즈와 구분하기 어렵다 |
 | bootstrap 순위 안정성과 Wilcoxon 유의성 분석으로 순위를 과신하지 않게 해 준다 | 평균 Dice와 HD95만으로 순위를 매긴다. 관이 끊기는지(topology), 위치별 오차, 위음성 같은 안전 관점 지표는 없다 |
 | 실패 모드(낮은 해면골 대비, 빈 예측, 예비 단계 과적합)를 구체적으로 보고한다 | 본문 수치 불일치가 있다. Maxillo 볼륨 수가 본문 "343"인데 Table II와 Cipriano 2022는 91 + 256 = 347이다. 참가 팀 수도 Sec. IV는 "19 teams", 결론은 "Eighteen research teams"다 |
 | | 하악골, 치아 등 주변 구조를 함께 분할하지 않는다(이후 ToothFairy2에서 확장) |
 
-**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. `ToothFairy/algorithms`에 Liu, Wang, Wodzinski, Kirchhoff, Szczepański 팀 코드와 평가 스크립트 포함) · 가중치 ☑ (본문: 사전학습 가중치 공개, [docker hub](https://hub.docker.com/u/toothfairychallenge)) · 데이터 ◐ (학습 443개는 ditto에서 CC BY-SA, 등록 필요. 테스트 50개는 윤리위 승인 문제로 비공개이고 Grand Challenge 제출로만 평가 가능). 논문은 CC BY 4.0.
+**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. `ToothFairy/algorithms`에 Liu, Wang, Wodzinski, Kirchhoff, Szczepański 팀 코드와 평가 스크립트 포함) · 가중치 ☑ (본문: 사전학습 가중치 공개, [docker hub](https://hub.docker.com/u/toothfairychallenge)) · 데이터 ◐ (학습 443개는 ditto에서 CC BY-NC-SA, 등록 필요. 테스트 50개는 윤리위 승인 문제로 비공개이고 Grand Challenge 제출로만 평가 가능). 논문은 CC BY 4.0.
 
 ## 6. 우리 프로젝트에 주는 시사점
 
@@ -212,10 +214,10 @@ Table III 발췌(평균 ± SD, 비공개 테스트 50개):
   - **HD95 4.49 ± 6.08 mm는 로봇 안전 마진으로 쓰기에 크다.** 임상에서 흔히 말하는 관–임플란트 안전거리(수 mm, 본 논문 외 일반 임상 관행)와 같은 크기의 오차다. 1위조차 SD가 평균보다 크다. 꼬리 위험이 있으므로 모델 출력만으로 드릴 정지 경계를 정하면 안 된다. 불확실도 추정이나 술자 확인 단계, 추가 마진이 필요하다.
   - **평균 지표만으로는 안전성을 판단할 수 없다.** 관 끊김(빈 예측, 일부 구간 누락)은 위음성이므로 로봇에는 가장 위험한 실패다. 우리 평가에는 관 연속성(연결 성분 2개 여부, 중심선 커버리지)과 드릴 경로 근처 구간의 오차를 따로 넣어야 한다.
   - **우리 장비가 학습(NewTom VGi)이나 테스트(i-CAT) 장비와 다르면** 또 다른 도메인 시프트가 생긴다. Fig. 5–6처럼 강도 분포를 먼저 비교해야 한다.
-  - **라이선스**: 학습 데이터 CC BY-SA의 ShareAlike 조건이 학습된 가중치와 상업 제품에 어떻게 적용되는지는 법무 검토가 필요하다(본 논문은 "research purposes"로 공유 가능하다고 기술). 코드는 MIT라 상대적으로 자유롭다.
+  - **라이선스**: 학습 데이터 CC BY-NC-SA의 비상업·ShareAlike 조건이 학습된 가중치와 상업 제품에 어떻게 적용되는지는 법무 검토가 필요하다(본 논문은 "research purposes"로 공유 가능하다고 기술). 코드는 MIT라 상대적으로 자유롭다.
   - **한국 기업 참가**: Osstem Implant 팀(I: 공동 8위, Dice 0.700 / HD95 15.70)이 참가했다. 국내 임플란트 업계도 같은 문제를 풀고 있다는 경쟁 신호다.
 - **다음 액션**
-  - [ ] ToothFairy 학습 데이터를 다운로드하고 라이선스 조항(CC BY-SA, 연구 목적 범위)의 법무 검토를 요청한다 · 담당: TBD · 기한: TBD
+  - [ ] ToothFairy 학습 데이터를 다운로드하고 라이선스 조항(CC BY-NC-SA, 비상업 범위)의 법무 검토를 요청한다 · 담당: TBD · 기한: TBD
   - [ ] 1위(A)와 3위(C) docker를 사내 CBCT 10–20건에 돌려 Dice, HD95, 관 연속성, 추론 시간을 측정한다. 우리 장비와 NewTom/i-CAT의 강도 분포도 비교한다 · 담당: TBD · 기한: TBD
   - [ ] 로봇 안전 경계용 평가 지표 초안을 만든다. HD95 외에 위음성 거리(GT 관 표면 중 예측에서 빠진 부분의 최대 거리), 관 연속성, 드릴 경로 주변 ROI 오차를 넣는다 · 담당: TBD · 기한: TBD
   - [ ] 사내 모델이 준비되면 Grand Challenge post-challenge phase에 제출해 외부 기준 수치를 확보한다 · 담당: TBD · 기한: TBD

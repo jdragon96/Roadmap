@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: MICCAI 2024 ToothFairy2 챌린지(42클래스 CBCT 다구조 분할, 학습 480 / 비공개 테스트 50) 결과 보고서다. 최종 순위표에 26팀이 올랐다. 1~3위는 모두 nnU-Net 계열에 L/R mirroring 제거, 큰 patch, 앙상블, 오검출(FP) 제거 후처리를 더한 구성이었고, 1위(Isensee·Kirchhoff, nnU-Net ResEnc ×2)는 전체 DSC 0.925를 냈다. 사후 분석에서는 치아 영역 분할보다 FDI 번호 부여가 더 어렵다는 점이 드러났다.
 
+> ⚠ **데이터 라이선스 정정 (2026-12-10)**: 공식 다운로드 페이지([ditto.ing.unimore.it](https://ditto.ing.unimore.it/toothfairy2/))는 ToothFairy·ToothFairy2 데이터를 **CC BY-NC-SA 4.0(비상업)**으로 표기합니다. 논문과 챌린지 페이지의 CC BY-SA 표기와 다르므로, 이 리뷰의 라이선스 표기는 다운로드 페이지 기준으로 고쳤습니다. 상업적으로 쓰려면 별도 계약이 필요한지 법무 검토가 필요합니다.
+
 | 항목 | 내용 |
 | --- | --- |
 | 저자 · 소속 | Federico Bolelli, Luca Lumetti, Niels van Nistelrooij (공동 1저자) 외 총 36명 · University of Modena and Reggio Emilia, Radboud UMC, Sapienza Univ. Rome, DKFZ Heidelberg, Shanghai Jiao Tong Univ., ShanghaiTech Univ., ETH Zürich, HES-SO Valais, TU Wien 등 |
@@ -9,7 +11,7 @@
 | 링크 | [Paper (DOI)](https://doi.org/10.1016/j.media.2026.104095) · [Published PDF (ETH Research Collection, CC BY)](https://www.research-collection.ethz.ch/server/api/core/bitstreams/d590b82b-d84d-48e3-9303-a334e10cb670/content) · arXiv: 없음(확인 못 함) · [Code (MIT)](https://github.com/AImageLab-zip/ToothFairy) · [Data](https://ditto.ing.unimore.it/) · [Challenge / Leaderboard](https://toothfairy2.grand-challenge.org/) |
 | 태스크 | 42클래스 3D semantic segmentation 챌린지와 사후 분석(치아 instance/FDI 지표, 순위 안정성) |
 | 대상 구조 | 하악골(1)·상악골(2), 좌/우 IAC(3, 4), 좌/우 상악동(5, 6), 인두(7), 브리지(8), 크라운(9), 임플란트(10), FDI 치아 11–48 |
-| 데이터 | ToothFairy2 · 530 볼륨(학습 480 공개: Affidea, NewTom/NTVGiMK4, 0.3 mm / 테스트 50 비공개: Radboud UMC, i-CAT Extended Field, FOV 16×22 cm, 0.4 mm를 리스케일) · 학습 데이터 CC BY-SA, 사용자 등록 필요 |
+| 데이터 | ToothFairy2 · 530 볼륨(학습 480 공개: Affidea, NewTom/NTVGiMK4, 0.3 mm / 테스트 50 비공개: Radboud UMC, i-CAT Extended Field, FOV 16×22 cm, 0.4 mm를 리스케일) · 학습 데이터 CC BY-NC-SA 4.0(공식 다운로드 페이지 기준, 비상업), 사용자 등록 필요 |
 | 핵심 지표 | 1위 전체 DSC 0.925 · HD95 18.869 mm · IAC: 상위 5팀 DSC 0.872–0.898, HD95 1.474–2.022 mm |
 | 읽은 날 · 읽은 사람 | 2026-12-10 · Claude |
 
@@ -209,12 +211,12 @@ xychart-beta
 
 | 👍 강점 | 👎 한계 |
 | --- | --- |
-| 공개 학습 데이터(480, CC BY-SA)와 비공개 테스트셋(다른 기관, 다른 장비, 다른 annotator)으로 장기적이고 공정한 벤치마크를 갖췄다. post-challenge 리더보드도 계속 열려 있다 | 학습 데이터가 단일 기관·단일 장비다. 상악동은 학습셋에서 약 10–15%에만 있고, 보철물도 적으며, 인접 임플란트·크라운은 치아별로 분리되어 있지 않다 |
+| 공개 학습 데이터(480, CC BY-NC-SA)와 비공개 테스트셋(다른 기관, 다른 장비, 다른 annotator)으로 장기적이고 공정한 벤치마크를 갖췄다. post-challenge 리더보드도 계속 열려 있다 | 학습 데이터가 단일 기관·단일 장비다. 상악동은 학습셋에서 약 10–15%에만 있고, 보철물도 적으며, 인접 임플란트·크라운은 치아별로 분리되어 있지 않다 |
 | 상위권 코드와 사전학습 가중치, 평가 코드를 공개했다(MIT). 우승 레시피를 바로 재현할 수 있다 | 42클래스 중 35개가 치아라서, 클래스별 순위 평균 방식에서는 **치아 성능이 순위를 지배한다**. 실제로 1위 A가 jawbone에서는 6위였다. 저자들도 그룹별 표(Table 4)를 용도별 선택 기준으로 쓰라고 권한다 |
 | Foreground, instance, multi-class 지표를 분리해 "분할은 되지만 번호를 틀린다"는 실패 유형을 정량화했다 | 같은 그룹이 여러 계정으로 중복 제출한 정황이 있어 사후에 제거했다. 순위 집계가 참가 풀 구성에 민감하다는 점은 저자들도 인정한다 |
 | bootstrap 기반 순위 안정성 분석까지 했다 | 치수강, 치근관, 절치관 같은 미세 구조는 없다(ToothFairy3에서 확장). 예측 불확실성 보정(calibration)도 다루지 않았다 |
 
-**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. 평가 스크립트, Docker 템플릿, 참가팀 구현) · 가중치 ☑ (본문에 "implementations of the submitted models, and their pre-trained weights"를 공개했다고 기술. 팀별 가중치 라이선스는 원문 미확인) · 데이터 ☑ (학습 480, CC BY-SA, [ditto.ing.unimore.it](https://ditto.ing.unimore.it/) 등록 필요. 논문 작성 시점 다운로드 요청 1,423건. 테스트 50은 Grand Challenge 제출로만 평가)
+**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. 평가 스크립트, Docker 템플릿, 참가팀 구현) · 가중치 ☑ (본문에 "implementations of the submitted models, and their pre-trained weights"를 공개했다고 기술. 팀별 가중치 라이선스는 원문 미확인) · 데이터 ☑ (학습 480, CC BY-NC-SA, [ditto.ing.unimore.it](https://ditto.ing.unimore.it/) 등록 필요. 논문 작성 시점 다운로드 요청 1,423건. 테스트 50은 Grand Challenge 제출로만 평가)
 
 ## 6. 우리 프로젝트에 주는 시사점
 
@@ -224,7 +226,7 @@ xychart-beta
   - **구조별 모델 선택**: 그룹별로 최고 팀이 다르다. jawbone은 C와 E(표준 nnU-Net) 계열, 보철 FP 억제는 C의 Tversky fine-tuning, 전체와 치아 번호는 A가 낫다. 우리 용도(IAC와 턱뼈 우선)에 맞춰 **그룹별 앙상블이나 모델 분리**를 검토할 만하다.
   - **평가 체계 차용**: 치아에는 Foreground-DSC와 multi-class instance F1/Panoptic-DSC(Fig. 5, 6)를 쓰면 번호 오류를 따로 볼 수 있다. 임플란트 식립 대상 치아 번호를 잘못 매기면 치명적이므로 FDI 정확도를 별도 지표로 관리해야 한다.
 - **주의할 점**
-  - **라이선스**: 데이터는 CC BY-SA(상업 이용 가능, ShareAlike), 코드는 MIT다. 학습된 가중치가 CC BY-SA 파생물인지에 대한 법무 판단이 필요하다. 팀별 가중치의 개별 라이선스는 원문 미확인이다.
+  - **라이선스**: 데이터는 CC BY-NC-SA(상업 이용 불가, ShareAlike. 공식 다운로드 페이지 기준), 코드는 MIT다. 학습된 가중치가 CC BY-NC-SA 파생물인지에 대한 법무 판단이 필요하다. 팀별 가중치의 개별 라이선스는 원문 미확인이다.
   - **장비와 FOV 갭**: 학습은 NewTom 0.3 mm, 테스트는 i-CAT 0.4 mm다. 수직 FOV가 잘린 학습 스캔이 많아 상악 위쪽(상악동, 상악골 상부)이 약하다. 상악 임플란트용 로봇이라면 이 영역을 자체 데이터로 보강해야 한다.
   - **좌우 swap**: 상위 5팀의 치아 HD95 평균이 약 17–26 mm(Table 4)로 큰 것은 좌우 swap 같은 극단 오류 때문이다. 로봇 계획 단계에서 **좌우 일관성 검사(정중시상면 기준)**를 후처리로 넣어야 한다.
   - **후처리의 부작용**: FP 제거 컷오프가 작은 임플란트를 지운 사례가 있다. 안전 관련 클래스(IAC)에 과도한 크기 필터를 걸면 실제 구조를 지울 수 있다.

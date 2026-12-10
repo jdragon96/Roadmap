@@ -90,7 +90,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Jaskari 2020 | control point를 이은 곡선을 지름 3 mm 원통으로 부풀린 거친 라벨 637 스캔 | 거친 라벨을 대량으로 그대로 학습 | 정밀 라벨 15개 기준 DSC 0.57/0.58, 평균 curve distance 0.56 mm. 거친 라벨 자체의 DSC는 0.39/0.49 |
 | Cipriano 2022 | sparse 347개 + dense 91개 (Maxillo, 공개) | sparse → dense를 배우는 Deep Expansion으로 합성 dense 라벨을 만들어 사전학습 | DSC 0.56 → 0.79. 라벨을 원통에서 dense로 바꾼 것이 가장 큰 단일 효과(+10) |
-| ToothFairy 2023 | sparse 443개, 그중 dense 153개 (공개, CC BY-SA) | 1위 팀이 sparse 전용 290개에 pseudo-label을 만들어 self-training | 외부 장비 테스트 50개에서 DSC 0.796, HD95 4.49 mm |
+| ToothFairy 2023 | sparse 443개, 그중 dense 153개 (공개, CC BY-NC-SA) | 1위 팀이 sparse 전용 290개에 pseudo-label을 만들어 self-training | 외부 장비 테스트 50개에서 DSC 0.796, HD95 4.49 mm |
 
 - **어떻게 하나**: Cipriano 2022에서 원통 확장(Circle Expansion) 라벨 자체의 품질은 정밀 라벨 대비 Dice 0.55였고, Deep Expansion은 0.78이었습니다([Cipriano 리뷰](../2022/2022_Cipriano_IANLabelPropagation.md)). 원통은 관 굵기 변화를 무시하기 때문입니다. 교훈은 두 가지입니다. (1) **라벨 품질이 모델 개선보다 크게 작용합니다.** (2) 정밀 라벨은 소수만 만들어 평가와 확장기 학습에 쓰고, 많은 sparse 라벨을 확장해 사전학습에 씁니다. 라벨을 아끼는 일반 방법은 [11장](11_LabelEfficient.md)에서 다룹니다.
 

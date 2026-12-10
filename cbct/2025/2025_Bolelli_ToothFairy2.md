@@ -2,6 +2,8 @@
 
 > **한 줄 요약**: 42개 악안면 구조(상·하악골, 좌/우 하치조관, 상악동, 인두, FDI 치아 32개, 보철물·임플란트)를 voxel 단위 3D로 라벨링한 공개 CBCT 데이터셋 ToothFairy2(학습 480 + 비공개 테스트 50)를 내놓고, CNN·Transformer·Mamba 8종으로 벤치마크했다. nnU-Net 설정만 손봐도(좌우 mirroring 끄기, 네트워크 깊이 늘리기, 연결 성분 후처리) ResEnc의 평균 DSC가 74.16%에서 84.99%로 올랐다.
 
+> ⚠ **데이터 라이선스 정정 (2026-12-10)**: 공식 다운로드 페이지([ditto.ing.unimore.it](https://ditto.ing.unimore.it/toothfairy2/))는 ToothFairy·ToothFairy2 데이터를 **CC BY-NC-SA 4.0(비상업)**으로 표기합니다. 논문과 챌린지 페이지의 CC BY-SA 표기와 다르므로, 이 리뷰의 라이선스 표기는 다운로드 페이지 기준으로 고쳤습니다. 상업적으로 쓰려면 별도 계약이 필요한지 법무 검토가 필요합니다.
+
 | 항목 | 내용 |
 | --- | --- |
 | 저자 · 소속 | Federico Bolelli, Kevin Marchesini (공동 1저자), Niels van Nistelrooij, Luca Lumetti, Vittorio Pipoli, Elisa Ficarra, Shankeeth Vinayahalingam, Costantino Grana (총 8명) · University of Modena and Reggio Emilia(이탈리아), Radboud University Medical Center(네덜란드), Charité – Universitätsmedizin Berlin(독일) |
@@ -9,7 +11,7 @@
 | 링크 | [Paper (CVF Open Access)](https://openaccess.thecvf.com/content/CVPR2025/papers/Bolelli_Segmenting_Maxillofacial_Structures_in_CBCT_Volumes_CVPR_2025_paper.pdf) · [CVF 페이지](https://openaccess.thecvf.com/content/CVPR2025/html/Bolelli_Segmenting_Maxillofacial_Structures_in_CBCT_Volumes_CVPR_2025_paper.html) · arXiv: 없음(확인 못 함) · [Code (챌린지 저장소, MIT)](https://github.com/AImageLab-zip/ToothFairy) · [Data](https://ditto.ing.unimore.it/toothfairy2/) · [Challenge](https://toothfairy2.grand-challenge.org/) |
 | 태스크 | 42클래스 3D semantic segmentation(치아는 FDI 번호까지 클래스로 구분) + 데이터셋 벤치마크 |
 | 대상 구조 | 상·하악골, 좌/우 하치조관(IAC), 좌/우 상악동, 인두, 상·하악 치아(사랑니 포함, FDI 11–48), 브리지·크라운·임플란트 |
-| 데이터 | ToothFairy2 · 학습 480개(공개, Affidea, NewTom/NTVGiMK4, 3 mA·110 kV, 0.3 mm 등방성) + 테스트 50개(비공개, Radboud UMC, i-CAT, 0.4 mm를 학습 데이터 voxel 크기에 맞춰 리스케일) · CC BY-SA(사용자 등록 후 다운로드) · `.mha`, nnU-Net 데이터셋 형식 |
+| 데이터 | ToothFairy2 · 학습 480개(공개, Affidea, NewTom/NTVGiMK4, 3 mA·110 kV, 0.3 mm 등방성) + 테스트 50개(비공개, Radboud UMC, i-CAT, 0.4 mm를 학습 데이터 voxel 크기에 맞춰 리스케일) · CC BY-NC-SA 4.0(공식 다운로드 페이지 기준, 비상업. 사용자 등록 후 다운로드) · `.mha`, nnU-Net 데이터셋 형식 |
 | 핵심 지표 | 기본 plan 최고 평균 DSC 85.05%(UMamba) · ResEnc 개선 plan과 후처리 적용 시 DSC 84.99%, HD95 8.57 mm · IAC 최고 DSC 85.26%(UMamba), 최저 IAC HD95 2.02 mm(Swin-UMamba) |
 | 읽은 날 · 읽은 사람 | 2026-12-10 · Claude |
 
@@ -194,12 +196,12 @@ Cui 82개로 학습한 모델은 학습 데이터와 겹치므로 Cui (all) 값�
 | mirroring 제거, 깊이 증가, CC 후처리처럼 즉시 재현할 수 있는 실전 팁과 그 효과(ablation)를 수치로 제시한다 | 환자당 annotator가 1명이다(2차 전문가가 검증). annotator 간 일치도(inter-rater) 수치가 없다 |
 | CNN·Transformer·Mamba(2D/3D)를 같은 nnU-Net planning 아래에서 공정하게 비교했다 | 새 방법론은 없고, 비교 모델 학습도 3-fold, 1000 epoch로 고정했다. 모델별 최적 튜닝은 하지 않았다 |
 
-**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. 챌린지 평가 코드와 참가팀 구현. 이 CVPR 논문의 벤치마크 학습 스크립트가 따로 공개됐는지는 원문 미확인) · 가중치 ☐ (CVPR 논문 자체는 언급하지 않는다. 챌린지 저장소에 참가팀 가중치가 있다는 점은 [MedIA 리뷰](../2026/2026_Bolelli_ToothFairy2Challenge.md) 참조) · 데이터 ☑ (학습 480개, CC BY-SA, 사용자 등록 필요. 테스트 50개는 비공개로 Grand Challenge에서만 평가)
+**재현성**: 코드 ☑ ([AImageLab-zip/ToothFairy](https://github.com/AImageLab-zip/ToothFairy), MIT. 챌린지 평가 코드와 참가팀 구현. 이 CVPR 논문의 벤치마크 학습 스크립트가 따로 공개됐는지는 원문 미확인) · 가중치 ☐ (CVPR 논문 자체는 언급하지 않는다. 챌린지 저장소에 참가팀 가중치가 있다는 점은 [MedIA 리뷰](../2026/2026_Bolelli_ToothFairy2Challenge.md) 참조) · 데이터 ☑ (학습 480개, CC BY-NC-SA, 사용자 등록 필요. 테스트 50개는 비공개로 Grand Challenge에서만 평가)
 
 ## 6. 우리 프로젝트에 주는 시사점
 
 - **바로 쓸 수 있는 것**
-  - **데이터**: ToothFairy2 학습 480개에는 우리에게 필요한 세 구조(치아 FDI, 상·하악골, 좌/우 IAC)가 모두 한 볼륨에 함께 라벨링되어 있다. 이것으로 베이스라인 모델을 바로 학습할 수 있다. 라이선스는 **CC BY-SA**라서 상업적 이용 자체는 허용된다. 다만 ShareAlike 조건 때문에, 데이터를 가공·확장한 결과물(예: 자체 라벨을 추가한 파생 데이터셋)을 배포하면 같은 라이선스를 적용해야 할 수 있다. 학습된 가중치가 "파생물"에 해당하는지는 해석의 여지가 있으므로 제품 탑재 전에 **법무 검토가 필요하다**.
+  - **데이터**: ToothFairy2 학습 480개에는 우리에게 필요한 세 구조(치아 FDI, 상·하악골, 좌/우 IAC)가 모두 한 볼륨에 함께 라벨링되어 있다. 이것으로 베이스라인 모델을 바로 학습할 수 있다. 라이선스는 공식 다운로드 페이지 기준 **CC BY-NC-SA**라서 상업적 이용은 허용되지 않는다(논문·챌린지 페이지의 CC BY-SA 표기와 다름). 연구용으로 쓰더라도 ShareAlike 조건 때문에, 데이터를 가공·확장한 결과물(예: 자체 라벨을 추가한 파생 데이터셋)을 배포하면 같은 라이선스를 적용해야 할 수 있다. 학습된 가중치가 "파생물"에 해당하는지는 해석의 여지가 있으므로 제품 탑재 전에 **법무 검토가 필요하다**.
   - **학습 레시피**: nnU-Net(ResEnc) + **L/R mirroring 끄기** + 깊이 +1 + 클래스별 CC 크기 필터 조합이 가장 싸게 큰 이득을 준다(+10.8%p). 좌/우 IAC를 구분해야 하는 우리 과제에서는 mirroring 제거가 사실상 필수다.
   - **IAC 정확도 기준선**: 단일 모델의 IAC DSC는 85.26%(UMamba)이고 HD95는 최저 2.02 mm(Swin-UMamba)다. 챌린지 상위팀은 DSC 약 0.89, HD95 약 1.5 mm다(MedIA 리뷰 참조). 안전 마진 설계 시 "모델 경계 오차가 수 mm 수준까지 날 수 있다"는 전제로 출발해야 한다.
   - **라벨링 파이프라인**: 자체 데이터를 라벨링할 때 "nnU-Net 초안 → 전문의 수정 → 20건마다 재학습" 루프와 α-shape 스무딩을 그대로 차용할 수 있다.
@@ -209,7 +211,7 @@ Cui 82개로 학습한 모델은 학습 데이터와 겹치므로 Cui (all) 값�
   - **비해부 구조 오인식**: 촬영용 턱받침을 크라운이나 인두로 오인식한 사례가 있다. 로봇 환경의 바이트 블록, 마커, 지그도 같은 식으로 오분할될 수 있으니 CC 후처리와 ROI 크롭이 필요하다.
   - **보철·임플란트**: "Others" 성능이 낮다(DSC 최고 43.89%). 금속 보철이 많은 환자에서는 치아 라벨 신뢰도가 떨어진다.
 - **다음 액션**
-  - [ ] ToothFairy2 데이터 다운로드 등록 및 CC BY-SA 조건의 제품 적용 범위 법무 검토 (담당: 미정, 기한: 미정)
+  - [ ] ToothFairy2 데이터 다운로드 등록 및 CC BY-NC-SA 조건의 제품 적용 가능 여부 법무 검토 (담당: 미정, 기한: 미정)
   - [ ] nnU-Net ResEnc(L/R mirroring off, 깊이 +1, CC 필터) 베이스라인 재현 후 IAC·jawbone·teeth 그룹별 DSC/HD95를 Table 2와 비교 (담당: 미정, 기한: 미정)
   - [ ] 우리 CBCT 장비로 소량(예: 10~20건) 촬영·라벨링해 도메인 갭 측정 (담당: 미정, 기한: 미정)
   - [ ] IAC 예측의 최대 오차·단절 여부를 측정하는 안전 평가 지표 정의 (담당: 미정, 기한: 미정)

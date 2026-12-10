@@ -35,10 +35,10 @@ timeline
 | 2022 | [Cui](2022/2022_Cui_ToothAlveolarBone.md) · Nat Commun | 치아 instance + 치조골 | 외부 12개 기관에서 치아 92.5%, 치조골 93.8% | 연구용 코드, 50 스캔 |
 | 2022 | [Cipriano](2022/2022_Cipriano_IANLabelPropagation.md) · CVPR | 하치조신경관 | DSC 0.56 → 0.79 | 코드 (라이선스 없음), 가중치·Maxillo 데이터 |
 | 2023 | [3D-U-SAM](2023/2023_Zhang_3D-U-SAM.md) · arXiv | 치아 (binary) | 라벨 10개로 DSC 91.04% | 없음 · ⚠ v2·v3 철회 |
-| 2024 | [ToothFairy](2024/2024_Bolelli_ToothFairy.md) · IEEE TMI | IAC | 1위 DSC 0.796, HD95 4.49 mm | 코드 MIT, 데이터 CC BY-SA |
+| 2024 | [ToothFairy](2024/2024_Bolelli_ToothFairy.md) · IEEE TMI | IAC | 1위 DSC 0.796, HD95 4.49 mm | 코드 MIT, 데이터 ⚠ CC BY-NC-SA (비상업) |
 | 2024 | [DentalSegmentator](2024/2024_Dot_DentalSegmentator.md) · J Dent | 상·하악, 상·하 치아, 하악관 | DSC 92.2% (내부), 94.2% (외부) | **가중치 CC BY 4.0**, Slicer 확장 |
 | 2024 | [STS 2023](2024/2024_Wang_STSChallenge.md) · arXiv | 치아 (semi-supervised) | 1위 DSC 84.42% (라벨 12개) | 데이터 공개 (라이선스 표기 불일치) |
-| 2025 | [ToothFairy2](2025/2025_Bolelli_ToothFairy2.md) · CVPR | 42클래스 악안면 구조 | nnU-Net ResEnc 개선판 DSC 84.99% | 데이터 CC BY-SA |
+| 2025 | [ToothFairy2](2025/2025_Bolelli_ToothFairy2.md) · CVPR | 42클래스 악안면 구조 | nnU-Net ResEnc 개선판 DSC 84.99% | 데이터 ⚠ CC BY-NC-SA (비상업) |
 | 2025 | [ToothSeg](2025/2025_ToothSeg.md) · IEEE JBHI | 치아 instance + FDI | Panoptic Dice 89.32 | 코드 Apache-2.0, 가중치 |
 | 2025 | [STSR 2025](2025/2025_STSRChallenge.md) · arXiv | 치아 + 근관, CBCT-IOS 정합 | Instance DSC 0.6668 | CC BY-NC-ND · ⚠ 보고서 수치 불일치 많음 |
 | 2026 | [ToothFairy2 Challenge](2026/2026_Bolelli_ToothFairy2Challenge.md) · MedIA | 42클래스 | 1위 DSC 0.925, IAC HD95 약 1.5 mm | 코드 MIT, 참가팀 가중치 |
@@ -61,4 +61,4 @@ timeline
 - **nnU-Net 계열이 기준선입니다.** 2024년 이후 챌린지 상위권은 대부분 nnU-Net 변형이었고, 새 구조보다 설정(mirroring, patch 크기, 후처리)의 효과가 컸습니다.
 - **좌우 구분이 필요하면 L/R mirroring augmentation을 꺼야 합니다.** 좌우 IAC와 FDI 번호가 뒤섞이는 주원인입니다 (ToothFairy2).
 - **IAC는 여전히 가장 어려운 구조입니다.** 최상위 모델도 관 끊김·분기 오류가 있고, HD95만으로는 최악의 5% 경계 오차를 볼 수 없습니다. 로봇의 안전 경계는 모델 출력만으로 정하지 말고 별도 검증을 거쳐야 합니다.
-- **라이선스를 먼저 확인해야 합니다.** CC BY-SA 데이터로 학습한 가중치의 파생물 해당 여부, CC BY-NC-ND 데이터(STSR), 라이선스가 없는 저장소는 제품에 쓰기 전에 법무 검토가 필요합니다.
+- **라이선스를 먼저 확인해야 합니다.** ToothFairy 계열 데이터는 공식 다운로드 페이지 기준 CC BY-NC-SA(비상업, 논문·챌린지 페이지의 CC BY-SA 표기와 다름)이고 학습한 가중치의 파생물 해당 여부도 따져야 합니다. 그 밖에 CC BY-NC-ND 데이터(STSR), 라이선스가 없는 저장소는 제품에 쓰기 전에 법무 검토가 필요합니다.

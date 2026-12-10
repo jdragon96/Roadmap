@@ -168,7 +168,7 @@ Table 5: 6개의 서로 다른 random split(테스트 세트끼리 겹치지 않
 | positional embedding으로 후처리 없는 end-to-end 분할을 달성했다 | 손실 함수, optimizer, epoch 같은 학습 세부가 본문에 없어 코드에 의존해야 한다 |
 | | 아티팩트나 병변별 실패 분석과 inter-observer 기준선이 없다(후속 ToothFairy에서 inter-annotator Dice 0.81을 보고) |
 
-**재현성**: 코드 ☑ ([GitHub AImageLab-zip/alveolar_canal](https://github.com/AImageLab-zip/alveolar_canal), GitHub상 LICENSE 파일 없음, 즉 라이선스 미명시) · 가중치 ☑ (README가 [ditto 체크포인트](https://ditto.ing.unimore.it/maxillo/download/checkpoints) 링크 제공) · 데이터 ☑ ([ditto.ing.unimore.it/maxillo](https://ditto.ing.unimore.it/maxillo/), 등록 후 다운로드. Maxillo 데이터 자체의 라이선스는 원문 미확인. 후속 ToothFairy 학습 데이터는 CC BY-SA로 명시됨)
+**재현성**: 코드 ☑ ([GitHub AImageLab-zip/alveolar_canal](https://github.com/AImageLab-zip/alveolar_canal), GitHub상 LICENSE 파일 없음, 즉 라이선스 미명시) · 가중치 ☑ (README가 [ditto 체크포인트](https://ditto.ing.unimore.it/maxillo/download/checkpoints) 링크 제공) · 데이터 ☑ ([ditto.ing.unimore.it/maxillo](https://ditto.ing.unimore.it/maxillo/), 등록 후 다운로드. Maxillo 데이터 자체의 라이선스는 원문 미확인. 후속 ToothFairy 학습 데이터는 공식 다운로드 페이지 기준 CC BY-NC-SA 4.0)
 
 ## 6. 우리 프로젝트에 주는 시사점
 
@@ -180,7 +180,7 @@ Table 5: 6개의 서로 다른 random split(테스트 세트끼리 겹치지 않
   - **안전 마진에 필요한 지표가 없다.** Dice 0.79는 겹침 비율일 뿐, "관 경계를 몇 mm 놓칠 수 있는가"를 말해 주지 않는다. 로봇 드릴 정지 거리를 정하려면 HD95나 위치별 표면 거리를 우리가 다시 측정해야 한다.
   - **단일 장비 데이터**: NewTom VGi 0.3 mm만으로 학습하고 평가했다. 후속 ToothFairy에서는 같은 계열 데이터로 학습한 모델이 외부 i-CAT 0.4 mm에서 강도 분포 차이를 겪었다. 우리 장비에서는 반드시 재평가해야 한다.
   - **라벨 정의 차이**: 이 데이터의 dense 라벨은 단면 spline과 alpha-shape로 만든 관 내부 전체다. 우리 임상의가 정의하는 "안전 경계"(관 벽 기준 또는 신경 다발 기준)와 맞는지 확인해야 한다.
-  - **라이선스**: 코드 저장소에 LICENSE가 없어 상업 제품 코드로 직접 쓰기는 어렵다. 데이터 라이선스(CC BY-SA 등)의 ShareAlike 조건이 학습된 가중치에 어떻게 적용되는지 법무 검토가 필요하다.
+  - **라이선스**: 코드 저장소에 LICENSE가 없어 상업 제품 코드로 직접 쓰기는 어렵다. 데이터 라이선스(CC BY-NC-SA 등)의 비상업·ShareAlike 조건이 학습된 가중치에 어떻게 적용되는지 법무 검토가 필요하다.
 - **다음 액션**
   - [ ] ditto에서 ToothFairy 데이터(Maxillo 상위 버전) 접근을 신청하고 라이선스 조항을 확인한다 · 담당: TBD · 기한: TBD
   - [ ] 공개 체크포인트(PosPadUNet)를 우리 CBCT 몇 건에 돌려 도메인 갭을 정성 확인한다. Dice와 함께 HD95, 위치별 거리도 측정한다 · 담당: TBD · 기한: TBD
